@@ -1,0 +1,129 @@
+{
+  "B": 1797374,
+  "method": "AMGM",
+  "base_divisor": 1,
+  "solver_sha256": {
+    "modcover_free_height.cpp": "9c26f191c7effead236f22d8ccaec76d5c802c793816956a852430e303bfb0fe",
+    "modcover_shortcore.cpp": "4667d770ec1abf0eedad39c59f2e971a53f08a6a7d40cc363b34f4b706bb969d"
+  },
+  "records": [
+    {
+      "p": 263,
+      "log": "logs/free_height_B1797374.log",
+      "solver": "modcover_free_height.cpp",
+      "line": "263 weight<=56 UNSAT nodes=1037207 branches=65/65 time=131.217 freecalls=4694 cachehits=1091 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=4308992 final_nodes=7 final_parity_eliminated=0 liftq=16384 pcover_nodes=2482 full_lists=3392 passing_assignments_2_4_8=1897,2048,515 witness"
+    },
+    {
+      "p": 269,
+      "log": "logs/free_height_B1797374.log",
+      "solver": "modcover_free_height.cpp",
+      "line": "269 weight<=56 UNSAT nodes=1215191 branches=67/67 time=48.4981 freecalls=4779 cachehits=1225 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=4407296 final_nodes=8 final_parity_eliminated=0 liftq=16384 pcover_nodes=3127 full_lists=4058 passing_assignments_2_4_8=1636,1978,521 witness"
+    },
+    {
+      "p": 271,
+      "log": "logs/free_height_B1797374.log",
+      "solver": "modcover_free_height.cpp",
+      "line": "271 weight<=56 UNSAT nodes=1121866 branches=67/67 time=103.517 freecalls=4814 cachehits=1213 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=4440064 final_nodes=8 final_parity_eliminated=0 liftq=16384 pcover_nodes=2205 full_lists=3411 passing_assignments_2_4_8=2059,2259,525 witness"
+    },
+    {
+      "p": 277,
+      "log": "logs/free_height_B1797374.log",
+      "solver": "modcover_free_height.cpp",
+      "line": "277 weight<=56 UNSAT nodes=1400386 branches=69/69 time=54.4584 freecalls=4924 cachehits=2422 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=4538368 final_nodes=7 final_parity_eliminated=0 liftq=16384 pcover_nodes=3858 full_lists=7146 passing_assignments_2_4_8=2958,2321,535 witness"
+    },
+    {
+      "p": 281,
+      "log": "logs/free_height_B1797374.log",
+      "solver": "modcover_free_height.cpp",
+      "line": "281 weight<=56 UNSAT nodes=1670359 branches=70/70 time=60.4135 freecalls=4991 cachehits=1476 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=4603904 final_nodes=7 final_parity_eliminated=0 liftq=16384 pcover_nodes=4571 full_lists=5683 passing_assignments_2_4_8=1814,2347,543 witness"
+    },
+    {
+      "p": 283,
+      "log": "logs/free_height_B1797374.log",
+      "solver": "modcover_free_height.cpp",
+      "line": "283 weight<=56 UNSAT nodes=1539985 branches=70/70 time=25.811 freecalls=4943 cachehits=1571 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=4636672 final_nodes=14 final_parity_eliminated=0 liftq=16384 pcover_nodes=3798 full_lists=5338 passing_assignments_2_4_8=1615,2069,542 witness"
+    },
+    {
+      "p": 293,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "293 weight<=56 UNSAT nodes=1651260 branches=73/73 time=6.92622 shortcore=4230 not_short=26789 freecalls=5173 cachehits=1152 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=4800512 final_nodes=8 final_parity_eliminated=0 liftq=16384 pcover_nodes=2613 full_lists=3628 passing_assignments_2_4_8=2119,2184,557 witness"
+    },
+    {
+      "p": 307,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "307 weight<=56 UNSAT nodes=2086497 branches=76/76 time=5.20562 shortcore=4365 not_short=24950 freecalls=5340 cachehits=2550 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5029888 final_nodes=14 final_parity_eliminated=0 liftq=16384 pcover_nodes=4550 full_lists=8350 passing_assignments_2_4_8=2467,2488,579 witness"
+    },
+    {
+      "p": 311,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "311 weight<=56 UNSAT nodes=1742939 branches=77/77 time=4.05042 shortcore=4419 not_short=22796 freecalls=5404 cachehits=1059 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5095424 final_nodes=14 final_parity_eliminated=0 liftq=16384 pcover_nodes=1811 full_lists=2889 passing_assignments_2_4_8=1551,2204,583 witness"
+    },
+    {
+      "p": 313,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "313 weight<=56 UNSAT nodes=2380261 branches=78/78 time=4.83722 shortcore=4446 not_short=21591 freecalls=5439 cachehits=1752 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5128192 final_nodes=14 final_parity_eliminated=0 liftq=16384 pcover_nodes=4070 full_lists=5775 passing_assignments_2_4_8=1926,2296,588 witness"
+    },
+    {
+      "p": 317,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "317 weight<=56 UNSAT nodes=2053603 branches=79/79 time=4.05897 shortcore=4500 not_short=23095 freecalls=5506 cachehits=1400 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5193728 final_nodes=14 final_parity_eliminated=0 liftq=16384 pcover_nodes=2314 full_lists=3884 passing_assignments_2_4_8=2243,2419,594 witness"
+    },
+    {
+      "p": 331,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "331 weight<=56 UNSAT nodes=2552805 branches=82/82 time=4.76775 shortcore=4681 not_short=26563 freecalls=5725 cachehits=1551 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5423104 final_nodes=15 final_parity_eliminated=0 liftq=16384 pcover_nodes=2771 full_lists=4411 passing_assignments_2_4_8=1742,2332,613 witness"
+    },
+    {
+      "p": 337,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "337 weight<=56 UNSAT nodes=2946424 branches=84/84 time=4.75745 shortcore=4770 not_short=23426 freecalls=5838 cachehits=2335 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5521408 final_nodes=14 final_parity_eliminated=0 liftq=16384 pcover_nodes=3894 full_lists=7234 passing_assignments_2_4_8=3133,2566,627 witness"
+    },
+    {
+      "p": 347,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "347 weight<=56 UNSAT nodes=2917681 branches=86/86 time=4.78733 shortcore=4896 not_short=20942 freecalls=5989 cachehits=1523 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5685248 final_nodes=15 final_parity_eliminated=0 liftq=16384 pcover_nodes=2208 full_lists=3928 passing_assignments_2_4_8=1891,2465,639 witness"
+    },
+    {
+      "p": 349,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "349 weight<=56 UNSAT nodes=2801851 branches=87/87 time=4.33668 shortcore=4932 not_short=24309 freecalls=6028 cachehits=1117 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5718016 final_nodes=14 final_parity_eliminated=0 liftq=16384 pcover_nodes=1581 full_lists=2792 passing_assignments_2_4_8=1819,2511,639 witness"
+    },
+    {
+      "p": 353,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "353 weight<=56 UNSAT nodes=3430913 branches=88/88 time=4.77212 shortcore=4977 not_short=25196 freecalls=6083 cachehits=1562 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5783552 final_nodes=15 final_parity_eliminated=0 liftq=16384 pcover_nodes=2789 full_lists=4539 passing_assignments_2_4_8=1982,2464,645 witness"
+    },
+    {
+      "p": 359,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "359 weight<=56 UNSAT nodes=2816319 branches=89/89 time=6.94845 shortcore=5059 not_short=28734 freecalls=6184 cachehits=1415 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=5881856 final_nodes=15 final_parity_eliminated=0 liftq=16384 pcover_nodes=1760 full_lists=3362 passing_assignments_2_4_8=1813,2531,656 witness"
+    },
+    {
+      "p": 367,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "367 weight<=56 UNSAT nodes=3001824 branches=91/91 time=5.48 shortcore=5166 not_short=31315 freecalls=6314 cachehits=1053 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=6012928 final_nodes=15 final_parity_eliminated=0 liftq=16384 pcover_nodes=1222 full_lists=2314 passing_assignments_2_4_8=1669,2533,666 witness"
+    },
+    {
+      "p": 373,
+      "log": "logs/shortcore_B1797374.log",
+      "solver": "modcover_shortcore.cpp",
+      "line": "373 weight<=56 UNSAT nodes=3434544 branches=93/93 time=5.61836 shortcore=5248 not_short=26326 freecalls=6415 cachehits=1232 unrestricted=1 finalsurvive=0 shortvectors=0 actual_evaluated=0 heightB=1797374 final_mod=6111232 final_nodes=15 final_parity_eliminated=0 liftq=16384 pcover_nodes=1921 full_lists=3216 passing_assignments_2_4_8=1744,2585,677 witness"
+    }
+  ],
+  "integer_comparison": [
+    1125217875533536663598030539298052629771166673793024,
+    108920002024164400243856300218300408546912201605376
+  ]
+}

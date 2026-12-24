@@ -1,0 +1,6 @@
+build/
+.lake/
+__pycache__/
+.DS_Store
+*.aux
+*.log.tmp

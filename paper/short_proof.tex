@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A Computer-Assisted Proof of the Schur-Free Eight-Speed Lonely Runner Conjecture}
+\author{AI-assisted research manuscript prepared for Mert Utku Ara\c{c}}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the eight-speed case of Conjecture~1.20 of Yi, Gill,
+Kim, and Bu. A primitive counterexample would have bounded Euclidean
+norm by the subtorus classifications in the cited preprint and an exact projected-lattice calculation. An independently replayable
+finite modular computation then forces divisibility of the eight
+speeds by a set of specified primes. The resulting divisibility
+requirements are incompatible with the norm bound. The final
+contradiction is elementary and uses only integer arithmetic and
+a pigeonhole argument. This is a computer-assisted
+proof, relying on the previously established lower-dimensional
+classifications and on the explicitly described finite enumerations.
+It is a private working manuscript awaiting external mathematical
+review, not a submitted or peer-reviewed publication.
+\end{abstract}
+\section{Statement and strategy}
+For a finite set of positive integer speeds $V$, define
+\[
+ \operatorname{ML}(V)=\max_{t\in\mathbb R}\min_{v\in V}\|vt\|,
+ \qquad \|x\|=\min_{k\in\mathbb Z}|x-k|.
+\]
+Call $V$ Schur-free if it contains no distinct elements $a,b,c$ with
+$a+b=c$. Our result is the following special case of
+\cite[Conjecture~1.20]{YiEtAl2026}.
+\begin{theorem}[Schur-free octuples]
+Every set $V$ of eight distinct positive integers that is Schur-free
+satisfies $\operatorname{ML}(V)\ge1/8$.
+\end{theorem}
+This is not the full Lonely Runner Conjecture, which concerns arbitrary
+speed sets and the threshold $1/(|V|+1)$. The cited work establishes
+the Schur-free statement for four to seven speeds and checks the
+eight-speed statement through height 256.
+
+A speed set may be divided by its greatest common divisor without
+changing loneliness: the transformation of the time variable is
+surjective on the circle. Thus it suffices to exclude primitive
+counterexamples. Our proof has two parts: a norm cutoff using
+projected-lattice bounds, and a finite exclusion up to the cutoff
+using mandatory prime divisors. The computational components are
+specified by exact arithmetic, and time-limited or incomplete searches
+are not evidence of exclusion. The reproducibility package contains
+the source code, exact rational arithmetic, full logs, and instructions
+for independent recompilation and replay.
+
+\input{sections/source_only_bound}
+\input{sections/independent_mandatory}
+\section{Conclusion}
+The two bounds overlap: every primitive counterexample would satisfy
+the specified norm cutoff, while the mandatory-prime calculation
+excludes every primitive counterexample up to that cutoff. Dilation
+invariance completes the stated theorem.
+The proof is relative to the classifications and lower-dimensional
+results of the cited work; those results are used as mathematical
+dependencies and are not re-proved here. The new contribution is the
+explicit reduction and the modular lifting contradiction. The
+implementation and exact certificates are supplied for independent
+audit. No claim is made that this argument resolves the unrestricted
+Lonely Runner Conjecture or the Schur-free cases for all larger numbers
+of speeds.
+\paragraph{AI assistance.} This manuscript and its computational
+exploration were developed with substantial AI assistance. The authorship,
+accuracy, and novelty of the final result should be independently
+reviewed before any submission.
+\begin{thebibliography}{9}
+\bibitem{YiEtAl2026}
+H. Yi, K. Gill, R. Kim, and B. Bu,
+\emph{Barely lonely runners: four to seven speeds and short odd relations},
+arXiv:2610.40694v3, December 2026.
+\url{https://arxiv.org/abs/2610.40694v3}.
+\end{thebibliography}
+\end{document}

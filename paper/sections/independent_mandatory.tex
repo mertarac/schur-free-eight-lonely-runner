@@ -1,0 +1,229 @@
+\section{A finite exclusion by mandatory prime divisors}
+\label{sec:prime-exclusion}
+Let $B=1{,}797{,}374$, and suppose that $V$ is a primitive counterexample
+with $\|V\|_2\le B$. By Section~\ref{sec:source-only-bound} it suffices
+to exclude this case. We use only strict modular bad inequalities and
+integer arithmetic.
+
+\begin{lemma}[Necessary modular conditions]
+For a positive integer $m$ write $|a|_m=\min(a\bmod m,(-a)\bmod m)$.
+For each nonzero numerator $t$ modulo $m$, at least one speed $v_i$
+satisfies
+\[
+                       8|t v_i|_m<m.
+\]
+A primitive counterexample has at least two odd speeds, and at least one
+speed divisible by eight. If $m^2>3B^2$, no pair of distinct positions
+can have equal signed classes modulo $m$, and no signed sum on three
+distinct positions can vanish modulo $m$.
+\end{lemma}
+\begin{proof}
+The grid condition is the assertion that time $t/m$ is not good.
+If a primitive set had exactly one odd speed, the seven halved even
+speeds have a simultaneous good time at threshold $1/8$ by the known
+seven-speed Lonely Runner theorem, also used in the source
+classification. The two lifts of that time to the original speeds
+differ by $1/2$; they both keep all seven even speeds good, whereas
+the odd speed cannot be bad at both. All eight cannot be even in a
+primitive set. Time $1/8$ forces one speed to be divisible by eight.
+A signed pair on distinct positions is nonzero by positivity and
+distinctness; a signed triple is nonzero by Schur-freeness and
+positivity. By Cauchy--Schwarz their absolute values are at most
+$\sqrt2B$ and $\sqrt3B$, respectively. The final assertion follows.
+\end{proof}
+
+\subsection{An exhaustive lifting algorithm}
+Fix one of the primes $p>7$ specified below, and assume, in addition
+to the conditions above, that none of the eight speeds is divisible
+by $p$. Choose the terminal modulus $M$ to be the smallest
+$2^k p$ strictly exceeding $2B$. A contradiction results if there
+is no fully covering residue list surviving at this modulus.
+
+\paragraph{Normalization and base step.}
+Independent changes of sign, permutations of the positions and common
+multiplication by a unit modulo the grid modulus preserve coverage.
+They also preserve the condition that signed sums vanish modulo that
+modulus, up to the choice of signs. Since an actual counterexample
+has an odd speed and is $p$-free, one of its speeds is a unit
+modulo $M$. Multiply by its inverse at every grid level to normalize
+that designated anchor to $+1$.
+
+At the prime modulus, take signed-class representatives in
+$\{1,\ldots,(p-1)/2\}$ and sort, allowing repetitions. It is enough
+to enumerate all eight-position multisets of these classes that
+contain 1 and satisfy the grid condition. Reflection reduces the
+nonzero time numerators to $1\le t\le(p-1)/2$. The finite search
+starts with 1. Whenever some numerator remains uncovered, choose
+one with the fewest still-available classes that can cover it and
+branch on all such choices. To partition the search, exclude
+earlier siblings from a later branch. Every possible completion
+contains an eligible class at the first uncovered numerator, and
+hence occurs in the branch for its first eligible class. If only one
+slot remains, intersect all outstanding requirements. If coverage
+occurs earlier, fill the remaining positions by every nondecreasing
+multiset of the signed classes, including repetitions and classes
+omitted from earlier distinct-class branches. This may repeat
+some full lists but cannot lose any. Deduplicate the sorted full
+vectors by exact equality.
+
+\paragraph{Grouping and lifts.}
+For each full $p$-list, designate one nonanchor position as free and
+group all lists sharing the seven fixed positions. The free position
+is retained as an explicit set of allowed residues. In each dyadic
+lift from $m$ to $n=2m$, enumerate all $2^6$ high-bit choices for the
+six fixed nonanchor positions. Lift each free residue $a$ to the
+two possibilities $a,a+m$. The anchor remains exactly 1.
+Among equal fixed parent residues (excluding the anchor), high
+bits may be taken in nondecreasing order, since other choices
+merely permute identical parent coordinates.
+
+All even time numerators have already been checked at modulus $m$;
+by reflection only odd $t\in[1,m]$ need be checked at modulus $2m$.
+If the anchor covers such a time, it is automatically satisfied.
+For each other fixed coordinate, its two lifts have phases differing
+by $1/2$. At most one lift can satisfy the strict bad inequality.
+Using these individual bit requirements, compute the mask of six-bit
+choices for which none of the fixed positions covers $t$.
+For each such choice, intersect the associated free domain with
+the residues covering $t$. A choice is impossible exactly when its
+domain becomes empty. This procedure preserves all extensions of a
+possible counterexample. We also impose the necessary odd-count
+condition from the lemma, and, once the modulus is divisible by eight,
+the necessary existence of a coordinate divisible by eight.
+
+At modulus $8p$, the program may rechoose the free position to
+reduce computation, then normalize a unit among the other seven
+positions to 1. Such a unit always exists by the at-least-two-odd
+condition and $p$-freeness. For each such reorientation, every
+possible continuation is still represented: any unit used modulo
+$8p$ extends to a unit modulo $M$, and the selected anchor may
+be normalized by its inverse modulo $M$. Independent signs and
+permutations preserve the conditions at every remaining level.
+Deduplicating identical layouts and replacing the free domain by
+the union of its allowed residues are exact operations, not
+heuristic pruning.
+
+\paragraph{Optional interval acceleration.}
+Rather than scan all odd times in certain large-modulus branches,
+the implementation computes the exact complement of the bad arcs
+of the seven fixed coordinates on the odd integer grid.
+For $n=2m$, write a fixed lifted speed as $\pm c+jm$ modulo $n$,
+with $0<c\le m/2$ and integer $j$ reduced modulo two. At odd
+$t\in[1,m]$ its unsigned phase agrees, up to sign, with
+$c t/n+j/2$. Its open bad intervals in the variable $t$ have
+endpoints
+\[
+                \frac{(8\ell-4j\pm1)n}{8c}.
+\]
+For $0\le\ell\le\lfloor c/2\rfloor+2$, integer floor/ceiling
+operations give the exact odd-index intervals within $[1,m]$.
+Merge the seven sets of bad intervals and check the free domain
+only on the complement. This is exactly the same covering test
+as the scan; it introduces no approximation. The supplied
+deterministically seeded test suite compares this operation
+with the direct grid scan on 1,500 cases.
+
+\paragraph{Terminal rejection.}
+Whenever the modulus satisfies $n^2>3B^2$, reject any list
+with a signed pair or signed triple congruence, as justified by
+the lemma. In the grouped search this test is performed for the
+seven fixed residues, then for each possible free residue.
+There is no cutoff on the number of modular Schur relations at
+earlier levels. At $M$, a terminal survivor would require further
+integer extraction, but in the certified computations there are no
+terminal survivors at all, even before that step. Thus the
+unused terminal reconstruction routine is not a dependency of
+these certificates.
+
+The exhaustiveness arguments above show that if the enumeration
+completes with no terminal survivor, a primitive Schur-free
+counterexample of norm at most $B$ cannot be $p$-free. The prime
+$p$ is then a mandatory divisor of at least one speed.
+
+\subsection{Seventeen mandatory primes}
+We use the exact C++17 implementation \texttt{reanchor.cpp}
+and the following seventeen primes. All base families and
+all reoriented $8p$ packets reached completion. The number of
+terminal tuples is zero in every run. The full result lines and
+the independent integer checker are supplied with the source.
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+$p$ & Terminal modulus $M$ & Completed base families & Completed $8p$ packets\\
+\hline
+127 & 4,161,536 & 17,689/17,689 & 58/58 \\
+131 & 4,292,608 & 49,881/49,881 & 64/64 \\
+137 & 4,489,216 & 59,703/59,703 & 72/72 \\
+139 & 4,554,752 & 39,916/39,916 & 66/66 \\
+149 & 4,882,432 & 33,241/33,241 & 61/61 \\
+151 & 4,947,968 & 20,987/20,987 & 58/58 \\
+157 & 5,144,576 & 23,753/23,753 & 58/58 \\
+163 & 5,341,184 & 35,393/35,393 & 57/57 \\
+167 & 5,472,256 & 15,580/15,580 & 57/57 \\
+173 & 5,668,864 & 19,199/19,199 & 55/55 \\
+179 & 5,865,472 & 28,772/28,772 & 57/57 \\
+181 & 5,931,008 & 19,458/19,458 & 56/56 \\
+191 & 6,258,688 & 9,320/9,320 & 57/57 \\
+193 & 6,324,224 & 33,806/33,806 & 58/58 \\
+197 & 6,455,296 & 13,062/13,062 & 55/55 \\
+211 & 6,914,048 & 15,195/15,195 & 55/55 \\
+223 & 3,653,632 & 6,695/6,695 & 54/54 \\
+\hline
+\end{tabular}
+\end{center}
+Each prime in the table must divide at least one of the eight speeds.
+On the other hand, even the three smallest distinct primes have
+product
+\[
+                  127\cdot131\cdot137=2{,}279{,}269>B .
+\]
+No speed of magnitude at most $B$ can therefore be divisible
+by three of these primes. Eight speeds can accommodate at most
+sixteen distinct primes under this restriction, contradicting the
+seventeen mandatory primes. This completes the proof of the
+eight-speed conjecture.
+
+\paragraph{Reproduction.}
+The source, completed logs, and the standard-library integer
+checker are bundled in the directory \texttt{replay\_independent}.
+Compile the source with a C++17 compiler and use
+\begin{verbatim}
+g++ -O3 -std=c++17 reanchor.cpp -o replay
+./replay 127 1797374 0
+python3 check_analytic.py
+\end{verbatim}
+The final argument $0$ requests no time limit. Repeat the second
+line for each listed prime; the checker verifies the matching
+scope, the completion fractions, the terminal moduli and counts,
+and the exact final inequality. A separately implemented
+finite solver using minimum-ratio normalization and a different
+dyadic-lift algorithm independently reproduced all cases needed
+for a more elaborate proof with a smaller norm bound. That
+alternative verification and its smaller-cutoff proof are also
+included in the supplemental research archive. Neither an interrupted
+run nor a numerical experiment is used as a certificate.
+
+\paragraph{Independent cross-check at the same cutoff.}
+A separate implementation, which normalizes a minimum-ratio pair at the
+prime modulus instead of fixing a designated odd anchor, completed the
+unrestricted exclusion at every prime from $263$ through $373$:
+\[
+263,269,271,277,281,283,293,307,311,313,317,331,
+337,347,349,353,359,367,373.
+\]
+All nineteen computations had zero surviving terminal modular lists.
+The smallest of their terminal moduli was $4{,}308{,}992$, so in every
+case $M^2>3B^2$. This gives a separate final contradiction:
+the product $P$ of these nineteen distinct mandatory primes must
+divide the product of the eight speeds, while AM--GM gives
+$\prod_{i=1}^8 v_i\le B^8/8^4$. Exact multiplication instead gives
+\begin{align*}
+8^4 P&=1125217875533536663598030539298052629771166673793024,\\
+B^8&=108920002024164400243856300218300408546912201605376,
+\end{align*}
+so $8^4P>B^8$. The separate source files, result manifest and a
+standard-library integer verifier are supplied in
+\texttt{final\_prime\_certificate}. Its alternative interval
+compression is documented separately. Neither proof requires the
+integer extraction routine, and the independent anchor-based proof
+above does not depend on this cross-check.
