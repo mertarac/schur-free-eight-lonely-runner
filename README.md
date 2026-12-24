@@ -11,7 +11,7 @@ This is the case `n = 8` of Conjecture 1.20 of Yi, Gill, Kim and Bu,
 `n = 8` up to height 256. It is **not** the general Lonely Runner Conjecture, whose bound
 for eight speeds is `1/9`.
 
-**Status: unreviewed.** This is an AI-assisted, computer-assisted working manuscript
+**Status: unreviewed.** This is a computer-assisted working manuscript
 ([`paper/short_proof.pdf`](paper/short_proof.pdf)). It has not been peer reviewed, and it
 depends on classification theorems from the preprint above, which is itself unreviewed.
 
