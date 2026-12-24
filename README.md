@@ -74,6 +74,22 @@ With [elan](https://github.com/leanprover/elan) installed (Mathlib needs several
 
 An earlier, longer proof with the cutoff 196,386 is not included.
 
+## Scope and limitations
+
+- **Dependence on a preprint:** The theorem relies on classification results in
+  arXiv:2610.40694v3. They are cited, not re-proved here.
+- **Lean verification scope:** Lean verifies the reduction and the counting argument, given
+  the three hypotheses above. The norm bound and the searches are outside its scope.
+- **Range:** Nothing is claimed about the general Lonely Runner Conjecture or about
+  Schur-free sets of nine or more speeds.
+- **No claims of priority or peer review:** This repository makes no claim regarding priority
+  or peer-review status.
+
+## Disclosure
+
+AI systems were used to assist in developing the proof, writing the verification code and the
+Lean file, and preparing the manuscript; this work has not undergone human peer review.
+
 ## License
 
 The code is under the [MIT license](LICENSE). The text in `paper/` is not covered by it.
