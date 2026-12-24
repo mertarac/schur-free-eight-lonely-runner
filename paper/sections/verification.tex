@@ -1,0 +1,32 @@
+\section{Code, checks, and a partial formalization}
+\label{sec:verification}
+The source code, the archived logs, and a script that repeats every
+computation accompany this manuscript. The command
+\begin{verbatim}
+python3 verify_all.py --full
+\end{verbatim}
+recompiles both solvers, repeats all $17+19$ prime searches, and compares
+each result line with the archived one. It also runs the following checks.
+\begin{itemize}
+\item \texttt{checks/rank2\_planes.cpp} performs the enumeration in the
+proof of Lemma~\ref{lem:rank-two}.
+\item \texttt{checks/control.py} is a positive control. It runs a copy of
+the solver \texttt{reanchor.cpp} in which signed triples are allowed, for
+$p=41$ and $p=53$. The sets of height at most $64$ that it finds are exactly
+the $40$ primitive eight-element sets of that height with
+$\operatorname{ML}<1/8$ found by a separate brute-force program. All of
+them contain a Schur triple.
+\item Two separately written exact programs compute the norm cutoff.
+\end{itemize}
+
+\paragraph{Lean.}
+The file \texttt{lean/LonelyRunner8.lean} contains a proof in Lean~4
+\cite{Lean4}, using Mathlib \cite{Mathlib2020}, that
+Theorem~\ref{thm:main} follows from three hypotheses: the norm bound of
+Proposition~\ref{prop:cutoff}; the Lonely Runner Conjecture for seven speeds;
+and, for each of the seventeen primes $p$ in Section~\ref{sec:prime-exclusion}
+and its terminal modulus $M$, the nonexistence of a residue list modulo $M$
+satisfying the conditions tested by the search. The formal proof covers the
+reduction to primitive sets, Lemma~\ref{lem:modular} in the form needed at the
+terminal modulus, and the final counting argument. The three hypotheses are not
+proved in Lean, so this is not a formal proof of Theorem~\ref{thm:main}.

@@ -5,7 +5,7 @@ with $\|V\|_2\le B$. By Section~\ref{sec:source-only-bound} it suffices
 to exclude this case. We use only strict modular bad inequalities and
 integer arithmetic.
 
-\begin{lemma}[Necessary modular conditions]
+\begin{lemma}[Necessary modular conditions]\label{lem:modular}
 For a positive integer $m$ write $|a|_m=\min(a\bmod m,(-a)\bmod m)$.
 For each nonzero numerator $t$ modulo $m$, at least one speed $v_i$
 satisfies
@@ -20,9 +20,8 @@ distinct positions can vanish modulo $m$.
 \begin{proof}
 The grid condition is the assertion that time $t/m$ is not good.
 If a primitive set had exactly one odd speed, the seven halved even
-speeds have a simultaneous good time at threshold $1/8$ by the known
-seven-speed Lonely Runner theorem, also used in the source
-classification. The two lifts of that time to the original speeds
+speeds have a simultaneous good time at threshold $1/8$ by the
+Lonely Runner Conjecture for seven speeds \cite{Rosenfeld2026}. The two lifts of that time to the original speeds
 differ by $1/2$; they both keep all seven even speeds good, whereas
 the odd speed cannot be bad at both. All eight cannot be even in a
 primitive set. Time $1/8$ forces one speed to be divisible by eight.
@@ -180,8 +179,9 @@ product
 No speed of magnitude at most $B$ can therefore be divisible
 by three of these primes. Eight speeds can accommodate at most
 sixteen distinct primes under this restriction, contradicting the
-seventeen mandatory primes. This completes the proof of the
-eight-speed conjecture.
+seventeen mandatory primes. This completes the finite
+exclusion, and with Proposition~\ref{prop:cutoff} the proof of
+Theorem~\ref{thm:main}.
 
 \paragraph{Reproduction.}
 The source, completed logs, and the standard-library integer
@@ -195,13 +195,7 @@ python3 check_analytic.py
 The final argument $0$ requests no time limit. Repeat the second
 line for each listed prime; the checker verifies the matching
 scope, the completion fractions, the terminal moduli and counts,
-and the exact final inequality. A separately implemented
-finite solver using minimum-ratio normalization and a different
-dyadic-lift algorithm independently reproduced all cases needed
-for a more elaborate proof with a smaller norm bound. That
-alternative verification and its smaller-cutoff proof are also
-included in the supplemental research archive. Neither an interrupted
-run nor a numerical experiment is used as a certificate.
+and the exact final inequality.
 
 \paragraph{Independent cross-check at the same cutoff.}
 A separate implementation, which normalizes a minimum-ratio pair at the

@@ -49,13 +49,21 @@ def quick():
     lean = (ROOT / "lean" / "LonelyRunner8.lean").read_text()
     table = lean[lean.index("def table"):lean.index("/-- Input 1")]
     stated = {tuple(map(int, m)) for m in re.findall(r"\((\d+), (\d+)\)", table)}
-    searched = set()
+    searched, rows = set(), set()
     for log in (ROOT / "replay_independent" / "analytic").glob("p*.log"):
         m = re.match(r"(\d+) CLEAR B=(\d+) modulus=(\d+) ", log.read_text())
         assert int(m[2]) == B
         searched.add((int(m[1]), int(m[3])))
+        counts = re.search(r"families=(\d+/\d+) packets8=(\d+/\d+)", log.read_text())
+        rows.add((m[1], m[3], *counts.groups()))
     assert stated == searched and len(stated) == 17
     print("Lean table matches the 17 archived searches")
+    # So must the table printed in the paper.
+    tex = (ROOT / "paper" / "sections" / "independent_mandatory.tex").read_text()
+    printed = {tuple(c.strip().replace(",", "") for c in row)
+               for row in re.findall(r"^(\d+) & ([\d,]+) & ([\d,/]+) & ([\d,/]+) \\\\$", tex, re.M)}
+    assert printed == rows
+    print("table in the paper matches the 17 archived searches")
 
 
 def build(name, source, *flags):

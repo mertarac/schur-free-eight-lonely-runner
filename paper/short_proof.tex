@@ -2,33 +2,28 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype}
-\usepackage{hyperref}
-\pdfmapfile{+cm.map}
-\pdfmapfile{+cmextra.map}
-\pdfmapfile{+symbols.map}
-\pdfmapfile{+latxfont.map}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \title{A Computer-Assisted Proof of the Schur-Free Eight-Speed Lonely Runner Conjecture}
-\author{AI-assisted research manuscript prepared for Mert Utku Ara\c{c}}
+\author{Mert Utku Ara\c{c}}
 \date{24 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We establish the eight-speed case of Conjecture~1.20 of Yi, Gill,
-Kim, and Bu. A primitive counterexample would have bounded Euclidean
-norm by the subtorus classifications in the cited preprint and an exact projected-lattice calculation. An independently replayable
-finite modular computation then forces divisibility of the eight
-speeds by a set of specified primes. The resulting divisibility
-requirements are incompatible with the norm bound. The final
-contradiction is elementary and uses only integer arithmetic and
-a pigeonhole argument. This is a computer-assisted
-proof, relying on the previously established lower-dimensional
-classifications and on the explicitly described finite enumerations.
-It is a private working manuscript awaiting external mathematical
-review, not a submitted or peer-reviewed publication.
+Let $V$ be a set of eight distinct positive integers in which no element
+is the sum of two others. We prove that some real $t$ keeps every
+$vt$, $v\in V$, at distance at least $1/8$ from the nearest integer.
+This is the eight-speed case of a conjecture of Yi, Gill, Kim, and Bu.
+A primitive counterexample would have bounded Euclidean norm, by the
+subtorus classifications in their preprint and an exact projected-lattice
+calculation. A finite modular computation then shows that seventeen
+specified primes must each divide one of the eight speeds, which is
+incompatible with the norm bound by the pigeonhole principle. The proof
+is computer-assisted and relies on the cited classifications, which we
+do not re-prove.
 \end{abstract}
 \section{Statement and strategy}
 For a finite set of positive integer speeds $V$, define
@@ -36,53 +31,140 @@ For a finite set of positive integer speeds $V$, define
  \operatorname{ML}(V)=\max_{t\in\mathbb R}\min_{v\in V}\|vt\|,
  \qquad \|x\|=\min_{k\in\mathbb Z}|x-k|.
 \]
+The Lonely Runner Conjecture, which goes back to Wills \cite{Wills1967}
+and Cusick \cite{Cusick1973}, asserts that
+$\operatorname{ML}(V)\ge1/(|V|+1)$ for every $V$; see \cite{PerarnauSerra2025}
+for a survey. Kravitz \cite{Kravitz2021} asked which values of
+$\operatorname{ML}(V)$ occur below $1/|V|$. Yi, Gill, Kim, and Bu
+\cite{YiEtAl2026} conjecture that, for $|V|\ge4$, such small values
+force an additive relation in $V$.
+
 Call $V$ Schur-free if it contains no distinct elements $a,b,c$ with
-$a+b=c$. Our result is the following special case of
-\cite[Conjecture~1.20]{YiEtAl2026}.
-\begin{theorem}[Schur-free octuples]
+$a+b=c$. Our result is the case $n=8$ of \cite[Conjecture~1.20]{YiEtAl2026},
+which states that every Schur-free set $V$ of $n\ge4$ positive integers has
+$\operatorname{ML}(V)\ge1/n$.
+\begin{theorem}[Schur-free octuples]\label{thm:main}
 Every set $V$ of eight distinct positive integers that is Schur-free
 satisfies $\operatorname{ML}(V)\ge1/8$.
 \end{theorem}
-This is not the full Lonely Runner Conjecture, which concerns arbitrary
-speed sets and the threshold $1/(|V|+1)$. The cited work establishes
-the Schur-free statement for four to seven speeds and checks the
-eight-speed statement through height 256.
+The cited work establishes the statement for four to seven speeds and
+checks the eight-speed statement through height 256.
+Theorem~\ref{thm:main} is not a case of the Lonely Runner Conjecture. For
+eight arbitrary speeds that conjecture gives the weaker bound $1/9$, which
+is known \cite{Trakulthongchai2026}.
 
 A speed set may be divided by its greatest common divisor without
 changing loneliness: the transformation of the time variable is
 surjective on the circle. Thus it suffices to exclude primitive
 counterexamples. Our proof has two parts: a norm cutoff using
-projected-lattice bounds, and a finite exclusion up to the cutoff
-using mandatory prime divisors. The computational components are
-specified by exact arithmetic, and time-limited or incomplete searches
-are not evidence of exclusion. The reproducibility package contains
-the source code, exact rational arithmetic, full logs, and instructions
-for independent recompilation and replay.
+projected-lattice bounds (Section~\ref{sec:source-only-bound}), and a
+finite exclusion up to the cutoff using mandatory prime divisors
+(Section~\ref{sec:prime-exclusion}).
+
+\paragraph{What is cited.}
+Two kinds of results are used without proof.
+\begin{enumerate}
+\item The Lonely Runner Conjecture for at most seven speeds. The cases of
+three, four, five, six, and seven speeds are due to Betke and Wills
+\cite{BetkeWills1972}, Cusick and Pomerance \cite{CusickPomerance1984},
+Bohman, Holzman, and Kleitman \cite{BohmanHolzmanKleitman2001}, Barajas and
+Serra \cite{BarajasSerra2008}, and Rosenfeld \cite{Rosenfeld2026}; the cases
+of one and two speeds are elementary.
+\item From \cite{YiEtAl2026}, version~3: Lemma~11.2, Theorem~15.2,
+Corollary~15.10, Theorem~A4.1, Theorem~B1.1, Lemma~B2.2, and
+Corollary~C1.2. Several of these are themselves computer-assisted, and the
+preprint has not, to our knowledge, been peer reviewed.
+\end{enumerate}
+The computational components of the present proof use exact arithmetic
+only. Interrupted or time-limited searches are not used as evidence of
+exclusion. Section~\ref{sec:verification} describes the accompanying
+code and a partial formalization.
 
 \input{sections/source_only_bound}
 \input{sections/independent_mandatory}
+\input{sections/verification}
 \section{Conclusion}
-The two bounds overlap: every primitive counterexample would satisfy
-the specified norm cutoff, while the mandatory-prime calculation
+Every primitive counterexample would satisfy the norm cutoff of
+Proposition~\ref{prop:cutoff}, while Section~\ref{sec:prime-exclusion}
 excludes every primitive counterexample up to that cutoff. Dilation
-invariance completes the stated theorem.
-The proof is relative to the classifications and lower-dimensional
-results of the cited work; those results are used as mathematical
-dependencies and are not re-proved here. The new contribution is the
-explicit reduction and the modular lifting contradiction. The
-implementation and exact certificates are supplied for independent
-audit. No claim is made that this argument resolves the unrestricted
-Lonely Runner Conjecture or the Schur-free cases for all larger numbers
-of speeds.
-\paragraph{AI assistance.} This manuscript and its computational
-exploration were developed with substantial AI assistance. The authorship,
-accuracy, and novelty of the final result should be independently
-reviewed before any submission.
-\begin{thebibliography}{9}
+invariance completes the proof of Theorem~\ref{thm:main}. The result is
+relative to the cited classifications. The argument does not address the
+unrestricted Lonely Runner Conjecture or the Schur-free cases for more
+than eight speeds.
+\paragraph{Use of AI.} This manuscript, its software, and the
+exploration behind them were developed with substantial assistance from AI
+systems. Claude (Anthropic) was used for the independent checks and the Lean
+formalization described in Section~\ref{sec:verification}. The author is
+responsible for the content.
+\begin{thebibliography}{99}
+\bibitem{BarajasSerra2008}
+J. Barajas and O. Serra,
+\emph{The lonely runner with seven runners},
+Electron. J. Combin. \textbf{15} (2008), no.~1, R48.
+\href{https://doi.org/10.37236/772}{doi:10.37236/772}.
+\bibitem{BetkeWills1972}
+U. Betke and J. M. Wills,
+\emph{Untere Schranken f\"ur zwei diophantische Approximations-Funktionen},
+Monatsh. Math. \textbf{76} (1972), 214--217.
+\href{https://doi.org/10.1007/BF01322924}{doi:10.1007/BF01322924}.
+\bibitem{BohmanHolzmanKleitman2001}
+T. Bohman, R. Holzman, and D. Kleitman,
+\emph{Six lonely runners},
+Electron. J. Combin. \textbf{8} (2001), no.~2, R3.
+\href{https://doi.org/10.37236/1602}{doi:10.37236/1602}.
+\bibitem{Cusick1973}
+T. W. Cusick,
+\emph{View-obstruction problems},
+Aequationes Math. \textbf{9} (1973), 165--170.
+\href{https://doi.org/10.1007/BF01832623}{doi:10.1007/BF01832623}.
+\bibitem{CusickPomerance1984}
+T. W. Cusick and C. Pomerance,
+\emph{View-obstruction problems, III},
+J. Number Theory \textbf{19} (1984), 131--139.
+\href{https://doi.org/10.1016/0022-314X(84)90097-0}{doi:10.1016/0022-314X(84)90097-0}.
+\bibitem{Kravitz2021}
+N. Kravitz,
+\emph{Barely lonely runners and very lonely runners: a refined approach to
+the Lonely Runner Problem},
+Combin. Theory \textbf{1} (2021).
+\href{https://doi.org/10.5070/C61055383}{doi:10.5070/C61055383}.
+\bibitem{Mathlib2020}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs
+(CPP 2020), 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{Lean4}
+L. de Moura and S. Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci., Springer,
+2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{PerarnauSerra2025}
+G. Perarnau and O. Serra,
+\emph{The Lonely Runner Conjecture turns 60},
+Comput. Sci. Rev. \textbf{58} (2025), 100798.
+\href{https://doi.org/10.1016/j.cosrev.2025.100798}{doi:10.1016/j.cosrev.2025.100798}.
+\bibitem{Rosenfeld2026}
+M. Rosenfeld,
+\emph{The lonely runner conjecture holds for eight runners},
+Math. Comp., published electronically 10 August 2026.
+\href{https://doi.org/10.1090/mcom/4243}{doi:10.1090/mcom/4243},
+\href{https://arxiv.org/abs/2509.14111}{arXiv:2509.14111}.
+\bibitem{Trakulthongchai2026}
+T. Trakulthongchai,
+\emph{Nine and ten lonely runners},
+Electron. J. Combin. \textbf{33} (2026), no.~2, P2.46.
+\href{https://doi.org/10.37236/14972}{doi:10.37236/14972}.
+\bibitem{Wills1967}
+J. M. Wills,
+\emph{Zwei S\"atze \"uber inhomogene diophantische Approximation von
+Irrationalzahlen},
+Monatsh. Math. \textbf{71} (1967), 263--269.
+\href{https://doi.org/10.1007/BF01298332}{doi:10.1007/BF01298332}.
 \bibitem{YiEtAl2026}
 H. Yi, K. Gill, R. Kim, and B. Bu,
 \emph{Barely lonely runners: four to seven speeds and short odd relations},
-arXiv:2610.40694v3, December 2026.
-\url{https://arxiv.org/abs/2610.40694v3}.
+\href{https://arxiv.org/abs/2610.40694v3}{arXiv:2610.40694v3}, December 2026.
 \end{thebibliography}
 \end{document}

@@ -5,11 +5,107 @@ For $x\in\mathbb T=\mathbb R/\mathbb Z$, let $\|x\|$ denote its
 distance from $0$. For a connected subtorus $W\subseteq\mathbb T^n$
 write $\operatorname{ML}(W)=\max_{x\in W}\min_i\|x_i\|$.
 A torus is coordinate-free if none of its coordinate characters
-vanishes identically. We write $T_v=\{tv:t\in\mathbb T\}$.
+vanishes identically.
 All numbered source results in this section refer to version 3 of
 \cite{YiEtAl2026}, including its computer-assisted classifications.
 
-\paragraph{Proposition.}
+\subsection{Two-dimensional subtori}
+For $u\in\mathbb Z^m$ let $T_u\subseteq\mathbb T^m$ be the closed subgroup
+$\{tu:t\in\mathbb T\}$. Put
+\[
+ U_1=\{1,2,3,4,5,6,7\},\quad U_2=\{1,2,3,4,5,7,12\},\quad
+ U_3=\{1,4,5,6,7,11,13\},
+\]
+and write $T_{U_i}\subset\mathbb T^7$ for the circle whose speeds are the
+elements of $U_i$ in increasing order.
+
+\begin{lemma}[Rank two]\label{lem:rank-two}
+Let $W\subset\mathbb T^8$ be a two-dimensional connected subtorus that is
+coordinate-free and whose eight coordinate characters are pairwise distinct up
+to sign. If $\operatorname{ML}(W)<3/23$, then $W=T_{U_i}\times\mathbb T$ for
+some $i\in\{1,2,3\}$, up to a signed permutation of the coordinates. In
+particular, some signed sum of three distinct coordinate characters vanishes
+identically on $W$.
+\end{lemma}
+\begin{proof}
+Let $\chi_1,\dots,\chi_8$ be the coordinate characters of $W$, regarded as
+linear forms on its tangent plane $E$. For $a\ne b$ and $\varepsilon=\pm1$ the
+form $\chi_a+\varepsilon\chi_b$ is nonzero. If it is proportional to no
+$\chi_k$, its kernel is the tangent line of a coordinate-free circle in $W$, on
+which $x_a=-\varepsilon x_b$. We call such a circle a \emph{repeat line}.
+
+\emph{Speeds of repeat lines.}
+Let $T$ be a repeat line and let $w\in\mathbb Z^8$ be a primitive generator.
+No entry of $w$ vanishes, and two entries agree up to sign, so the entries have
+at most seven distinct absolute values. Moreover
+$\operatorname{ML}(T)\le\operatorname{ML}(W)<3/23<1/7$. If there were $k\le6$
+distinct absolute values, the Lonely Runner Conjecture for $k$ speeds would give
+$\operatorname{ML}(T)\ge1/(k+1)\ge1/7$. Hence there are exactly seven. By
+\cite[Corollary~C1.2]{YiEtAl2026}, the values below $1/7$ taken by
+$\operatorname{ML}$ on sets of seven positive integers are
+\[
+ \left\{\frac{s}{7s+1}:s\in\mathbb Z_{\ge1}\right\}
+ \cup\left\{\frac3{23},\frac5{37},\frac9{65}\right\}.
+\]
+Since $s/(7s+1)\ge2/15>3/23$ for $s\ge2$, the only value below $3/23$ is $1/8$.
+So $\operatorname{ML}(T)=1/8$, and by \cite[Corollary~15.10]{YiEtAl2026} the
+absolute values form a multiple of $U_1$, $U_2$, or $U_3$. As $w$ is primitive,
+they form $U_1$, $U_2$, or $U_3$ itself, with one element occurring twice.
+
+\emph{There are two repeat lines.}
+The forms $\chi_k$ span the dual plane $E^*$, so their directions are $h\ge2$
+points of its projective line and cut it into $h$ open arcs. For each arc, let
+$\chi_a,\chi_b$ have the directions of its endpoints and choose signs
+$\sigma,\tau$ so that the open cone spanned by $\sigma\chi_a$ and $\tau\chi_b$
+maps onto the arc. The direction of $\sigma\chi_a+\tau\chi_b$ lies inside the
+arc, so this form is proportional to no $\chi_k$ and defines a repeat line.
+Different arcs give different lines. (This is
+\cite[Lemma~15.1]{YiEtAl2026}.)
+
+\emph{Enumeration.}
+Fix two distinct repeat lines, with primitive generators $q$ and $v$. They span
+$E$. After a signed coordinate permutation, $q=(U_i,r)$ with the elements of
+$U_i$ in increasing order and $r\in U_i$; and $v$ is a signed permutation of
+$(U_j,s)$ with $s\in U_j$, where replacing $v$ by $-v$ we may take $v_1>0$.
+This leaves
+\[
+ 21\cdot21\cdot\frac{8!}{2}\cdot2^7=1{,}137{,}991{,}680
+\]
+pairs $(q,v)$. In the basis $q,v$ of $E$ the form $\chi_k$ is given by the row
+$\rho_k=(q_k,v_k)\in\mathbb Z^2$, and the circle defined by
+$\chi_a+\varepsilon\chi_b$ has speeds proportional to
+$d_k=\det(\rho_k,\rho_a+\varepsilon\rho_b)$ for $1\le k\le8$. The pair $(q,v)$
+therefore has to satisfy two conditions:
+\begin{enumerate}
+\item the rows $\rho_1,\dots,\rho_8$ are pairwise distinct up to sign;
+\item for all $a<b$ and $\varepsilon=\pm1$ such that no $d_k$ vanishes, the
+numbers $|d_k|/\min_l|d_l|$ form one of the sets $U_1,U_2,U_3$.
+\end{enumerate}
+The second condition is the first step applied to every repeat line, together
+with $1\in U_i$. The program \texttt{checks/rank2\_planes.cpp} tests all pairs in
+integer arithmetic. The first condition holds for $1{,}117{,}670{,}400$ pairs,
+and both hold for $546$. For each of these $546$ pairs, seven of the rows are
+proportional and the eighth is not proportional to them.
+
+\emph{Conclusion.}
+Hence, up to a signed permutation, $E=\mathbb Rw'\oplus\mathbb Re_8$ for some
+$w'\in\mathbb Z^7$, and $W=T_{w'}\times\mathbb T$. The entries of $w'$ have
+distinct absolute values because the $\chi_k$ are distinct up to sign, and
+$\operatorname{ML}(T_{w'})=\operatorname{ML}(W)<3/23$. As in the first step, a
+primitive $w'$ has absolute values $U_1$, $U_2$, or $U_3$. The last assertion
+follows from $1+2=3$ in $U_1$ and $U_2$, and $1+4=5$ in $U_3$.
+\end{proof}
+
+The enumeration is the one in the proof of \cite[Theorem~15.4]{YiEtAl2026},
+whose statement concerns $\operatorname{ML}(W)=1/8$. Lemma~\ref{lem:rank-two}
+extends the range to $\operatorname{ML}(W)<3/23$, which is possible because
+\cite[Corollary~C1.2]{YiEtAl2026} determines the whole seven-speed spectrum below
+$1/7$. For this reason the argument is given in full, with a program written for
+this paper. Its counts agree with those reported in \cite{YiEtAl2026}, namely
+$21$ times $54{,}190{,}080$, $53{,}222{,}400$, and $26$.
+
+\subsection{The norm bound}
+\begin{proposition}\label{prop:cutoff}
 Let $v\in\mathbb Z_{>0}^8$ be primitive, with distinct coordinates and
 no equation $v_i+v_j=v_k$ on distinct positions. If
 $\operatorname{ML}(T_v)<1/8$, then
@@ -17,8 +113,9 @@ $\operatorname{ML}(T_v)<1/8$, then
   \|v\|_2^2\le \frac{1060069792636974212093}{328138875},
   \qquad \|v\|_2<1{,}797{,}374.
 \]
+\end{proposition}
 
-\emph{Proof.}
+\begin{proof}
 Every connected subtorus $W$ containing $T_v$ is coordinate-free,
 has pairwise distinct coordinate characters up to sign, and has no
 identically zero signed sum of three distinct coordinate characters.
@@ -28,34 +125,9 @@ $1/8$ in these subtori, one dimension at a time.
 
 \smallskip\noindent
 \emph{Dimension two.}
-Suppose $\operatorname{ML}(W)<3/23$. A coordinate-free repeat line
-(a one-dimensional subtorus on which two coordinates agree up to
-sign) projects to at most seven distinct absolute speeds after
-deleting the repeated coordinates. The known lonely runner theorem
-for at most six relative speeds excludes a line with six or fewer
-speeds. For seven speeds, Corollary C1.2 gives the spectrum below $1/7$
-as
-\[
- \left\{\frac{s}{7s+1}:s\in\mathbb Z_{\ge1}\right\}
- \cup\left\{\frac3{23},\frac5{37},\frac9{65}\right\}.
-\]
-Hence every coordinate-free repeat line must have exactly seven distinct
-absolute speeds and loneliness $1/8$. Corollary 15.10 gives their
-primitive speed sets
-\[
- U_1=\{1,2,3,4,5,6,7\},\quad U_2=\{1,2,3,4,5,7,12\},\quad
- U_3=\{1,4,5,6,7,11,13\}.
-\]
-Lemma 15.1 supplies two distinct such lines spanning the tangent plane.
-The repeat-line enumeration in the proof of Theorem 15.4 (also invoked
-in the proof of Corollary 15.6(ii)) needs exactly the preceding
-conditions: the two normalized line generators are drawn from the
-$U_i$ with one repeated speed, up to signed permutations, and every
-coordinate-free repeat line has one of these normalized speed sets.
-Its only surviving planes, up to signed coordinate permutations, are
-$T_{U_i}\times\mathbb T$, $i=1,2,3$. This use is of the enumeration
-itself, not just the theorem at equality. All three products have a
-signed three-coordinate relation. Consequently $\operatorname{ML}(W)\ge3/23$.
+If $\operatorname{ML}(W)<3/23$, Lemma~\ref{lem:rank-two} would give a
+vanishing signed sum of three coordinate characters of $W$. Hence
+$\operatorname{ML}(W)\ge3/23$.
 
 \smallskip\noindent
 \emph{Dimensions three and four.}
@@ -87,8 +159,8 @@ coordinates of the lifted vector. The kernel has dimension one
 (dimension two would give a coordinate axis), and the projected torus
 is coordinate-free of dimension $d-1$ in $\mathbb T^6$.
 Lemma 11.2 supplies a coordinate-free circle in it with at most
-$8-d$ distinct absolute speeds. Its loneliness is at least $1/(9-d)$
-by the known lonely runner theorem, greater than $c$. Lift a
+$8-d$ distinct absolute speeds. Its loneliness is at least $1/(9-d)>c$
+by the Lonely Runner Conjecture for at most five speeds. Lift a
 maximizing point of this circle to $W$, then vary it along the integral
 circle in the one-dimensional kernel. Each removed coordinate has a
 nonzero integer frequency, so its bad set $\|x_i\|<c$ occupies a
@@ -171,4 +243,5 @@ with product $328138875/1060069792636974212093$. The supplied script
 \texttt{audit\_source\_cutoff.py} implements this enumeration using
 fraction-free elimination followed by exact rational comparisons.
 The reciprocal product and direct comparison with $1{,}797{,}374^2$
-give the proposition.\hfill$\square$
+give the proposition.
+\end{proof}
