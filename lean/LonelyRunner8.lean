@@ -11,9 +11,9 @@ three hypotheses, none of which is proved here:
   (Section 2 of the paper, relying on arXiv:2610.40694v3);
 * `SevenSpeeds`: the Lonely Runner Conjecture for seven speeds
   (Rosenfeld, arXiv:2509.14111);
-* `SearchResults`: for each of 17 primes `p`, no residue list modulo `M = 2^k p`
-  meets the conditions of `TerminalCover`. This is what
-  `replay_independent/reanchor.cpp` checks by exhaustive search.
+* `SearchResults`: for each of 17 primes `p`, no list satisfies `TerminalCover` at
+  the terminal modulus M and also at M/2 when (M/2)^2 > 3 B^2.
+  The searches and their connection to this hypothesis are external.
 -/
 
 namespace LonelyRunner8
@@ -45,8 +45,7 @@ def B : ℕ := 1797374
 /-- `a / M` is at distance less than `1/8` from the integers. -/
 def Bad (M a : ℕ) : Prop := 8 * min (a % M) (M - a % M) < M
 
-/-- The residue lists excluded by the computer search for the prime `p` at the
-terminal modulus `M`. All conditions depend only on the residues modulo `M`. -/
+/-- Necessary conditions at one tested modulus `M` for the prime `p`. All conditions depend only on the residues modulo `M`. -/
 structure TerminalCover (p M : ℕ) (x : Fin 8 → ℕ) : Prop where
   free : ∀ i, ¬ p ∣ x i
   twoOdd : ∃ i j, i ≠ j ∧ Odd (x i) ∧ Odd (x j)
@@ -71,9 +70,12 @@ def NormBound : Prop :=
 def SevenSpeeds : Prop :=
   ∀ w : Fin 7 → ℕ, (∀ i, 0 < w i) → Function.Injective w → Lonely w
 
-/-- Input 3: the outcome of the 17 exhaustive searches. -/
+/-- Input 3: exclude a simultaneous cover at every level where the search
+uses the signed-relation test. For these 17 pairs, M/4 is already below B.
+The same x is used at both levels, so the reductions are compatible. -/
 def SearchResults : Prop :=
-  ∀ q ∈ table, ¬ ∃ x, TerminalCover q.1 q.2 x
+  ∀ q ∈ table, ¬ ∃ x, TerminalCover q.1 q.2 x ∧
+    (3 * B ^ 2 < (q.2 / 2) ^ 2 → TerminalCover q.1 (q.2 / 2) x)
 
 /-! ### Distance to the nearest integer -/
 
@@ -327,7 +329,10 @@ theorem schurFree_lonely (hN : NormBound) (h7 : SevenSpeeds) (hS : SearchResults
   by_contra hfree
   push Not at hfree
   obtain ⟨M, hmem, hM⟩ := exists_table hp
-  exact hS (p, M) hmem ⟨w, hw.terminalCover hprim h7 hB hM hfree⟩
+  apply hS (p, M) hmem
+  refine ⟨w, hw.terminalCover hprim h7 hB hM hfree, ?_⟩
+  intro hhalf
+  exact hw.terminalCover hprim h7 hB hhalf hfree
 
 end LonelyRunner8
 

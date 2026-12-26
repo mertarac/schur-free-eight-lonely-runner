@@ -2,8 +2,8 @@
 
 Code, certificates and a conditional Lean proof for the following statement.
 
-> Let `V` be a set of eight distinct positive integers in which no element is the sum
-> of two others. Then some real `t` keeps every `v t`, `v` in `V`, at distance at least
+> Let `V` be a set of eight distinct positive integers with no three distinct elements
+> `a,b,c` satisfying `a+b=c`. Then some real `t` keeps every `v t`, `v` in `V`, at distance at least
 > `1/8` from the nearest integer.
 
 This is the case `n = 8` of Conjecture 1.20 of Yi, Gill, Kim and Bu,
@@ -39,7 +39,11 @@ A second solver reaches a contradiction at the same bound with 19 other primes.
 | Reductions around step 2, and step 3 | `lean/` | Lean 4, given the inputs below |
 
     python3 verify_all.py          # arithmetic and archived records, a few seconds
-    python3 verify_all.py --full   # also reruns every search, under a minute on 10 cores
+    python3 check_levels.py       # compare the 17 modulus chains with the Lean table
+    python3 verify_all.py --full   # rebuild, rerun the searches and compare outputs
+
+Running `replay_independent/check_analytic.py` alone reads the archived logs.
+It does not validate stdout from a new solver invocation.
 
 Needs Python 3.9 or later and a C++17 compiler. No other libraries are required.
 
@@ -51,8 +55,16 @@ above, from three explicit hypotheses:
 - `NormBound`: step 1;
 - `SevenSpeeds`: the Lonely Runner Conjecture for seven speeds
   (Rosenfeld, [arXiv:2509.14111](https://arxiv.org/abs/2509.14111));
-- `SearchResults`: the outcome of the 17 searches, stated as the nonexistence of certain
-  residue lists.
+- `SearchResults`: for each listed pair `(p,M)`, no single list satisfies
+  `TerminalCover` at M and also at M/2 whenever `(M/2)^2 > 3 B^2`.
+
+The extra level applies exactly to 191, 193, 197 and 211. A signed relation
+modulo M/2 can disappear modulo M. The solver discards such a branch early
+because a genuine bounded counterexample cannot have this relation at
+either level. Every M/4 is below B. The revised Lean proof applies the
+same lemma at each required level to the same primitive tuple. The checks
+of the modulus chains are arithmetic checks only. Solver correctness and
+the external mathematical inputs remain outside Lean.
 
 The reduction to primitive sets, the two-odd-speeds lemma, the modular conditions and the
 counting argument are proved, with no `sorry` and only the standard axioms. The three
@@ -87,8 +99,9 @@ An earlier, longer proof with the cutoff 196,386 is not included.
 
 ## Disclosure
 
-AI systems were used to assist in developing the proof, writing the verification code and the
-Lean file, and preparing the manuscript; this work has not undergone human peer review.
+OpenAI and Anthropic systems contributed substantially to the proof strategy,
+mathematical arguments, code, Lean formalization, checks and manuscript.
+The paper describes their roles. This work has not undergone human peer review.
 
 ## License
 

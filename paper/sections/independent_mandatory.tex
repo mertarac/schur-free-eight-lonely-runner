@@ -122,18 +122,22 @@ as the scan; it introduces no approximation. The supplied
 deterministically seeded test suite compares this operation
 with the direct grid scan on 1,500 cases.
 
-\paragraph{Terminal rejection.}
-Whenever the modulus satisfies $n^2>3B^2$, reject any list
-with a signed pair or signed triple congruence, as justified by
-the lemma. In the grouped search this test is performed for the
-seven fixed residues, then for each possible free residue.
-There is no cutoff on the number of modular Schur relations at
-earlier levels. At $M$, a terminal survivor would require further
-integer extraction, but in the certified computations there are no
-terminal survivors at all, even before that step. Thus the
-unused terminal reconstruction routine is not a dependency of
-these certificates.
+\paragraph{Signed relations at the last levels.}
+At every level $n$ satisfying $n^2>3B^2$, reject any list with a
+signed pair or signed triple congruence, by Lemma~\ref{lem:modular}.
+The implementation checks the seven fixed positions and then each
+possible free position. Since $M$ is the first modulus above $2B$,
+$M/4\le B$, so only $M$ and possibly $M/2$ can qualify. Precisely
+for $p=191,193,197,211$ the test applies at both levels.
+A signed sum can vanish modulo $M/2$ without vanishing modulo $M$.
+Thus the exclusion concerns lists passing \emph{all} applicable tests
+along a single chain of lifts. At lower levels no limit is placed on
+the number of signed relations.
 
+No list reaches the integer reconstruction routine at $M$ in the
+seventeen completed runs. Its correctness is therefore immaterial
+to this exclusion.
+\par
 The exhaustiveness arguments above show that if the enumeration
 completes with no terminal survivor, a primitive Schur-free
 counterexample of norm at most $B$ cannot be $p$-free. The prime
@@ -170,7 +174,9 @@ $p$ & Terminal modulus $M$ & Completed base families & Completed $8p$ packets\\
 \hline
 \end{tabular}
 \end{center}
-Each prime in the table must divide at least one of the eight speeds.
+For each row, the last two columns give completed counts over total
+counts. The zero survivor count implies that the prime in that row
+must divide at least one of the eight speeds.
 On the other hand, even the three smallest distinct primes have
 product
 \[
@@ -179,28 +185,34 @@ product
 No speed of magnitude at most $B$ can therefore be divisible
 by three of these primes. Eight speeds can accommodate at most
 sixteen distinct primes under this restriction, contradicting the
-seventeen mandatory primes. This completes the finite
-exclusion, and with Proposition~\ref{prop:cutoff} the proof of
-Theorem~\ref{thm:main}.
-
+seventeen mandatory primes. This argument uses only distinctness
+and the lower bound on a product of three primes. The primes may be
+nonconsecutive, so omitting $199$ leaves the contradiction intact.
+We make no claim about a mandatory-divisor search at $199$.
+This completes the proof of Theorem~\ref{thm:main} by
+Proposition~\ref{prop:cutoff}.
 \paragraph{Reproduction.}
-The source, completed logs, and the standard-library integer
-checker are bundled in the directory \texttt{replay\_independent}.
-Compile the source with a C++17 compiler and use
+Run the following example in \texttt{replay\_independent/} with a
+C++17 compiler.
 \begin{verbatim}
 g++ -O3 -std=c++17 reanchor.cpp -o replay
 ./replay 127 1797374 0
 python3 check_analytic.py
 \end{verbatim}
-The final argument $0$ requests no time limit. Repeat the second
-line for each listed prime; the checker verifies the matching
-scope, the completion fractions, the terminal moduli and counts,
-and the exact final inequality.
-
+The last argument of \texttt{replay} disables the time limit.
+The program writes its result to standard output.
+The checker reads the archived logs in \texttt{analytic/} independently
+of this output. To rerun all searches and compare their results with
+the archives, use the command in Section~\ref{sec:verification}
+from the repository root.
 \paragraph{Independent cross-check at the same cutoff.}
-A separate implementation, which normalizes a minimum-ratio pair at the
-prime modulus instead of fixing a designated odd anchor, completed the
-unrestricted exclusion at every prime from $263$ through $373$:
+A separate solver selects a pair of distinct signed classes $a,b$
+minimizing $\min\{|a/b|_p,|b/a|_p\}$ over such pairs, where the
+quotients use modular inverses. It normalizes the pair to $(1,r)$ with
+$r$ this minimum. A single class cannot cover the prime grid, since
+multiplication by a unit permutes the nonzero numerators.
+Repeated classes are allowed when completing the list. This solver
+completed the exclusion at every prime from $263$ through $373$:
 \[
 263,269,271,277,281,283,293,307,311,313,317,331,
 337,347,349,353,359,367,373.
@@ -218,6 +230,22 @@ B^8&=108920002024164400243856300218300408546912201605376,
 so $8^4P>B^8$. The separate source files, result manifest and a
 standard-library integer verifier are supplied in
 \texttt{final\_prime\_certificate}. Its alternative interval
-compression is documented separately. Neither proof requires the
+compression is documented separately. This implementation also uses
+necessary parity screens at the dyadic factors $d=4,8$ of the modulus.
+For clarity, let $O,E_2,E_4$ count speeds of 2-adic valuations $0,1,2$.
+Because the counterexample is primitive, at most seven speeds
+are divisible by $d$. Choose a good time at level $1/8$ for these
+speeds after dividing them by $d$; if none is divisible, any time
+suffices. The known smaller-speed Lonely Runner cases ensure
+such a time $s$. At its $d$ lifts $(s+j)/d$, $0\le j<d$, all those
+coordinates remain good. For another speed $v$, with $g=\gcd(v,d)$,
+its phases consist of $d/g$ equally spaced points, each repeated
+$g$ times. The open bad arc of length $1/4$ contains at most
+$\lceil d/(4g)\rceil$ of these distinct points.
+The bad lifts must cover all $d$ choices in a counterexample, yielding
+$O+2E_2\ge4$ at $d=4$ and $O+E_2+2E_4\ge4$ at $d=8$.
+The existence of a speed divisible by $d$ also follows from time $1/d$.
+These are necessary filters, not assumptions about candidate residues.
+Neither proof requires the
 integer extraction routine, and the independent anchor-based proof
 above does not depend on this cross-check.

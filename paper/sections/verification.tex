@@ -1,12 +1,16 @@
 \section{Code, checks, and a partial formalization}
 \label{sec:verification}
-The source code, the archived logs, and a script that repeats every
-computation accompany this manuscript. The command
+The C++ solvers, archived logs and replay script are available at
+\href{https://github.com/mertarac/schur-free-eight-lonely-runner/tree/6c5f66d259cb023df6aa505c5d61304cdf09c159}{GitHub revision \texttt{6c5f66d}}.
+Use the accompanying revision for the updated Lean file and
+\texttt{check\_levels.py}. From the repository root, with Python
+assertions enabled, the command
 \begin{verbatim}
 python3 verify_all.py --full
 \end{verbatim}
 recompiles both solvers, repeats all $17+19$ prime searches, and compares
-each result line with the archived one. It also runs the following checks.
+each result line with the archived one, ignoring elapsed time. It also
+runs the following checks.
 \begin{itemize}
 \item \texttt{checks/rank2\_planes.cpp} performs the enumeration in the
 proof of Lemma~\ref{lem:rank-two}.
@@ -19,14 +23,54 @@ them contain a Schur triple.
 \item Two separately written exact programs compute the norm cutoff.
 \end{itemize}
 
+\paragraph{Archived execution evidence.}
+A prior \href{https://github.com/mertarac/schur-free-eight-lonely-runner/actions/runs/51663599641}{GitHub Actions run (51663599641)}
+at revision \texttt{ec018db} completed both the computational and Lean jobs.
+The computation job reports the rank-two enumeration, the exact norm
+calculation, 1,500 interval-complement comparisons, and all 36 prime searches
+(17 and 19) matching the archived outputs. Only the manuscript source
+and PDF changed between that run and \texttt{6c5f66d}. The Lean job
+therefore checked an earlier file whose search hypothesis mentioned
+only the terminal modulus. The revised file below was checked locally.
+The solvers and their archived results are unchanged.
 \paragraph{Lean.}
-The file \texttt{lean/LonelyRunner8.lean} contains a proof in Lean~4
-\cite{Lean4}, using Mathlib \cite{Mathlib2020}, that
-Theorem~\ref{thm:main} follows from three hypotheses: the norm bound of
-Proposition~\ref{prop:cutoff}; the Lonely Runner Conjecture for seven speeds;
-and, for each of the seventeen primes $p$ in Section~\ref{sec:prime-exclusion}
-and its terminal modulus $M$, the nonexistence of a residue list modulo $M$
-satisfying the conditions tested by the search. The formal proof covers the
-reduction to primitive sets, Lemma~\ref{lem:modular} in the form needed at the
-terminal modulus, and the final counting argument. The three hypotheses are not
-proved in Lean, so this is not a formal proof of Theorem~\ref{thm:main}.
+The accompanying \texttt{lean/LonelyRunner8.lean} derives
+\texttt{schurFree\_lonely} in Lean~4 \cite{Lean4} with Mathlib
+\cite{Mathlib2020} from three explicit hypotheses.
+\begin{enumerate}
+\item \texttt{NormBound}: every primitive counterexample has
+$\sum_i v_i^2<B^2$, with $B=1{,}797{,}374$;
+\item \texttt{SevenSpeeds}: for every injective list of seven positive
+integer speeds there is a real time at which all seven distances are
+at least $1/8$;
+\item \texttt{SearchResults} asserts that for each of the seventeen pairs
+$(p,M)$, no single list $x$ passes the tests at all required levels.
+Writing $C(p,n,x)$ for \texttt{TerminalCover} at modulus $n$, this means
+\[
+ \neg\exists x\ \bigl[C(p,M,x)\ \land\
+ \bigl((M/2)^2>3B^2\ \Longrightarrow\ C(p,M/2,x)\bigr)\bigr].
+\]
+\end{enumerate}
+Here $C(p,n,x)$ requires eight entries prime to $p$, at least two odd
+entries, coverage of the entire grid by the strict bad inequality, and
+no signed pair or triple congruence on distinct positions modulo $n$.
+The grid includes time $1/8$ since $8\mid n$, so it forces a multiple
+of eight. Coverage at $M$ also gives coverage at every divisor of $M$
+by restricting the grid. For $p=191,193,197,211$, the additional
+congruence test at $M/2$ is essential to matching the search
+specification. The same $x$ is used at both levels. Running
+\texttt{python3 check\_levels.py} compares the Lean table with the
+archived moduli and checks which levels satisfy $n^2>3B^2$.
+
+Lean proves the reduction to primitive sets, the two-odd condition,
+the modular conditions at the required levels, and the counting
+contradiction using $127^3>B$. A local type check of the revised file
+succeeded. The axiom report for this conditional theorem lists only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The three hypotheses remain external to the formalization. This
+includes the seven-speed result, the cited classifications, the
+rank-two enumeration, the geometry and norm calculation, and the
+correctness and execution of the C++ searches. The 19-prime
+cross-check is separate. The formal result is an implication from the
+stated hypotheses.

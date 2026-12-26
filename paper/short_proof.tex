@@ -3,18 +3,20 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Computer-Assisted Proof of the Schur-Free Eight-Speed Lonely Runner Conjecture},
+  pdfauthor={Mert Utku Ara\c{c}}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \title{A Computer-Assisted Proof of the Schur-Free Eight-Speed Lonely Runner Conjecture}
 \author{Mert Utku Ara\c{c}}
-\date{24 December 2026}
+\date{26 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $V$ be a set of eight distinct positive integers in which no element
-is the sum of two others. We prove that some real $t$ keeps every
+Let $V$ be a set of eight distinct positive integers containing no three
+distinct elements $a,b,c$ with $a+b=c$. We prove that some real $t$ keeps every
 $vt$, $v\in V$, at distance at least $1/8$ from the nearest integer.
 This is the eight-speed case of a conjecture of Yi, Gill, Kim, and Bu.
 A primitive counterexample would have bounded Euclidean norm, by the
@@ -22,11 +24,13 @@ subtorus classifications in their preprint and an exact projected-lattice
 calculation. A finite modular computation then shows that seventeen
 specified primes must each divide one of the eight speeds, which is
 incompatible with the norm bound by the pigeonhole principle. The proof
-is computer-assisted and relies on the cited classifications, which we
-do not re-prove.
+is computer-assisted and relies on cited classifications, which we do not
+re-prove. A separate Lean development formalizes the implication of three
+explicit hypotheses, rather than the entire proof. This manuscript is an
+unreviewed working paper.
 \end{abstract}
 \section{Statement and strategy}
-For a finite set of positive integer speeds $V$, define
+For a nonempty finite set $V$ of positive integer speeds, define
 \[
  \operatorname{ML}(V)=\max_{t\in\mathbb R}\min_{v\in V}\|vt\|,
  \qquad \|x\|=\min_{k\in\mathbb Z}|x-k|.
@@ -39,8 +43,9 @@ $\operatorname{ML}(V)$ occur below $1/|V|$. Yi, Gill, Kim, and Bu
 \cite{YiEtAl2026} conjecture that, for $|V|\ge4$, such small values
 force an additive relation in $V$.
 
-Call $V$ Schur-free if it contains no distinct elements $a,b,c$ with
-$a+b=c$. Our result is the case $n=8$ of \cite[Conjecture~1.20]{YiEtAl2026},
+Call $V$ Schur-free if it contains no three distinct elements $a,b,c$ with
+$a+b=c$. In particular, a relation $a+a=c$ is allowed.
+Our result is the case $n=8$ of \cite[Conjecture~1.20]{YiEtAl2026},
 which states that every Schur-free set $V$ of $n\ge4$ positive integers has
 $\operatorname{ML}(V)\ge1/n$.
 \begin{theorem}[Schur-free octuples]\label{thm:main}
@@ -48,21 +53,20 @@ Every set $V$ of eight distinct positive integers that is Schur-free
 satisfies $\operatorname{ML}(V)\ge1/8$.
 \end{theorem}
 The cited work establishes the statement for four to seven speeds and
-checks the eight-speed statement through height 256.
-Theorem~\ref{thm:main} is not a case of the Lonely Runner Conjecture. For
-eight arbitrary speeds that conjecture gives the weaker bound $1/9$, which
-is known \cite{Trakulthongchai2026}.
+checks the eight-speed statement for $\max V\le256$.
+For eight unrestricted speeds the ordinary Lonely Runner Conjecture
+gives the weaker bound $1/9$, which is known \cite{Trakulthongchai2026}.
 
-A speed set may be divided by its greatest common divisor without
-changing loneliness: the transformation of the time variable is
-surjective on the circle. Thus it suffices to exclude primitive
-counterexamples. Our proof has two parts: a norm cutoff using
-projected-lattice bounds (Section~\ref{sec:source-only-bound}), and a
-finite exclusion up to the cutoff using mandatory prime divisors
-(Section~\ref{sec:prime-exclusion}).
+Dividing the speeds by their greatest common divisor preserves
+Schur-freeness and loneliness, since multiplication by a positive
+integer maps the time circle onto itself. We may thus assume that
+$V$ is primitive, i.e., $\gcd V=1$. Section~\ref{sec:source-only-bound}
+bounds the Euclidean norm of a primitive counterexample.
+Section~\ref{sec:prime-exclusion} excludes such counterexamples by
+counting mandatory prime divisors.
 
 \paragraph{What is cited.}
-Two kinds of results are used without proof.
+We use the following results.
 \begin{enumerate}
 \item The Lonely Runner Conjecture for at most seven speeds. The cases of
 three, four, five, six, and seven speeds are due to Betke and Wills
@@ -70,16 +74,28 @@ three, four, five, six, and seven speeds are due to Betke and Wills
 Bohman, Holzman, and Kleitman \cite{BohmanHolzmanKleitman2001}, Barajas and
 Serra \cite{BarajasSerra2008}, and Rosenfeld \cite{Rosenfeld2026}; the cases
 of one and two speeds are elementary.
-\item From \cite{YiEtAl2026}, version~3: Lemma~11.2, Theorem~15.2,
-Corollary~15.10, Theorem~A4.1, Theorem~B1.1, Lemma~B2.2, and
-Corollary~C1.2. Several of these are themselves computer-assisted, and the
-preprint has not, to our knowledge, been peer reviewed.
+\item From version~3 of \cite{YiEtAl2026} we use Lemmas~11.2, 15.1 and
+B2.2, Theorems~15.2, A4.1 and B1.1, and the consequences of Theorem~C1.1
+stated in Corollaries~C1.2 and 15.10. Lemma~\ref{lem:rank-two} sharpens
+Corollary~15.6(ii) by combining the exact seven-speed gap with the
+enumeration of Theorem~15.4.
 \end{enumerate}
-The computational components of the present proof use exact arithmetic
-only. Interrupted or time-limited searches are not used as evidence of
-exclusion. Section~\ref{sec:verification} describes the accompanying
-code and a partial formalization.
+Several classifications in \cite{YiEtAl2026} are computer-assisted.
+To our knowledge this preprint has yet to undergo peer review.
+Its Section~22 states that the programs and outputs named in Supplements
+A--C are absent from the version-3 ancillary files. In particular,
+Section~C1 records that the source programs and the prime
+and extension tables underlying the converse in Theorem~C1.1 are missing.
+The ancillary script \texttt{check\_supplements.py} checks consequences
+of the stated results without repeating the exhaustive searches.
+Thus the public files of that version do not suffice to replay the
+completeness argument for the seven-speed classification. We rely on
+the cited classifications, including Theorems~A4.1 and~B1.1, as external
+results.
 
+Our own computations use exact arithmetic for all mathematical tests.
+Only completed searches count as evidence of exclusion.
+Section~\ref{sec:verification} describes the code and partial formalization.
 \input{sections/source_only_bound}
 \input{sections/independent_mandatory}
 \input{sections/verification}
@@ -91,11 +107,12 @@ invariance completes the proof of Theorem~\ref{thm:main}. The result is
 relative to the cited classifications. The argument does not address the
 unrestricted Lonely Runner Conjecture or the Schur-free cases for more
 than eight speeds.
-\paragraph{Use of AI.} The proof, the software, and this manuscript were
-developed with the assistance of AI systems: GPT-6.2 Astra (OpenAI), through
-Codex, and Claude (Anthropic). Claude was used for the independent checks and
-the Lean formalization described in Section~\ref{sec:verification}, and for
-revising the text. The author is responsible for the content.
+\paragraph{Use of AI.}
+I used ChatGPT, Codex (OpenAI) and Claude (Anthropic) extensively to
+develop the proof, write and check the code, formalize parts of the
+argument in Lean and draft this paper. I take responsibility for the
+final manuscript.
+
 \begin{thebibliography}{99}
 \bibitem{BarajasSerra2008}
 J. Barajas and O. Serra,
@@ -115,7 +132,7 @@ Electron. J. Combin. \textbf{8} (2001), no.~2, R3.
 \bibitem{Cusick1973}
 T. W. Cusick,
 \emph{View-obstruction problems},
-Aequationes Math. \textbf{9} (1973), 165--170.
+Aequationes Math. \textbf{9} (1973), 165--170.\newline
 \href{https://doi.org/10.1007/BF01832623}{doi:10.1007/BF01832623}.
 \bibitem{CusickPomerance1984}
 T. W. Cusick and C. Pomerance,
